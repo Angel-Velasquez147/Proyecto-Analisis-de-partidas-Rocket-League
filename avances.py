@@ -1,30 +1,29 @@
-#Avance 6 del programa que calcula las estadisticas de las partidas de Rocket league.
-# Este avance añadio diccionarios y tuplas a mi codigo 
-# Utilize los diccionarios para poder dividir cada rango del juego en 4 divisiones
-# Tambien utilice tuplas para guardar los pares inicio y fin porque son valores que no cambian durante el programa
-# Ahora los rangos no estan en una funcion con condicionales y usamos las funciones de calcular rango y calcular division para trabajar con el diccionario que dentro lleva varias tuplas
+#Avance 7 del programa que calcula las estadisticas de las partidas de Rocket league.
+# Este avance añadio manejo de cadenas de texto
+# Cree una nueva funcion para validar que el usuario use numeros del 0 al 9 y no letras, decimales o negativos usando entrada.isdigit()
+# Tambien utilice en el programa .strip() para quitar espacios y .upper() para que G y P cuenten incluso si el usuario las escribe como minusculas
+# Tambien use .count para contar las partidas ganadas/perdidas y usando el .join para juntar los resultados y el .split para quitar las perdidas y ver que racha de G es mas grande
 #----------------------------------
+
+#Esta nueva funcion es para validar si las estadisticas que pedimos no son negativas debido a que esto no existe en rocket
+def validar_numero(texto):
+    entrada = input(texto).strip()
+    while not entrada.isdigit():
+        print("Debes ingresar un número entero positivo.")
+        entrada = input(texto).strip()
+    return int(entrada)
 
 #Esta funcion le pide al usuario el mmr inicial
 def pedir_mmr_inicial():
-    mmr = int(input("Ingrese su mmr inicial: "))
-    return mmr
+    return validar_numero("Ingrese su mmr inicial: ")
 
 #Esta funcion le pide la cantidad de partidas que desea analizar
 def pedir_cantidad_partidas():
-    partidas = int(input("cuantas partidas deseas ingresar: "))
+    partidas = validar_numero("cuantas partidas deseas ingresar: ")
     while partidas <= 0:
         print("Debe de ingresar como minimo 1 partida")
-        partidas = int(input("cuantas partidas deseas ingresar: "))
+        partidas = validar_numero("cuantas partidas deseas ingresar: ")
     return partidas
-
-#Esta nueva funcion es para validar si las estadisticas que pedimos no son negativas debido a que esto no existe en rocket
-def validar_numero(Texto):
-    numero = int(input(Texto))
-    while numero < 0:
-        print("El valor no puede ser negativo: ")
-        numero = int(input(Texto))
-    return numero
 
 #Esta funcion pide las estadisticas de la partida
 def pedir_datos_partida(numero):
@@ -33,10 +32,10 @@ def pedir_datos_partida(numero):
     asistencias = validar_numero("Cantidad de asistencias: ")
     salvadas = validar_numero("Cantidad de salvadas: ")
     tiros = validar_numero("Cantidad de tiros: ")
-    resultado = input("Ganaste o perdiste la partida? (G/P): ")
+    resultado = input("Ganaste o perdiste la partida? (G/P): ").strip().upper()
     while resultado != "G" and resultado != "P":
         print("Solo puedes usar G o P para definir el resultado")
-        resultado = input("Ganaste o Perdiste la partida? (G/P): ")
+        resultado = input("Ganaste o Perdiste la partida? (G/P): ").strip().upper()
     return goles, asistencias, salvadas, tiros, resultado
 
 
@@ -131,12 +130,17 @@ def Analisis(rendimientos, resultados, historial_mmr):
     derrotas = resultados.count("P")  
     
     mmr_maximo = max(historial_mmr) 
+    cadena = "".join(resultados)                         
+    rachas_victoria = cadena.split("P")                 
+    mejor_racha_victoria = max(len(r) for r in rachas_victoria)
+    
     
     print(f"En la partida {numero_mejor} obtuviste {mejor} puntos que fue tu mejor puntuacion")
     print(f"En la partida {numero_minimo}, obtuviste {minimo} puntos que fue tu peor puntuacion")
     print(f"Obtuviste {victorias} victorias")
     print(f"Obtuviste {derrotas} derrotas")
     print(f"Tu mmr maximo fue {mmr_maximo}")
+    print(f"Tu mejor racha de victorias fue de {mejor_racha_victoria}")
 
 mmr_inicial = pedir_mmr_inicial()
 mmr = mmr_inicial
@@ -208,7 +212,7 @@ Analisis(lista_rendimiento, lista_resultado, lista_mmr)
 
 #Notas sobre avances futuros
 #----------------------------------
-#Este avance tuvo como objetivo principal añadir diccionarios y tuplas a mi programa
-#No utilice listas anidadas debido a que estas no cambiaran el modo en el que mi codigo funciona y solo haria que fuese mas largo y complejo cumpliendo las mismas funciones
-#Las listas, diccionarios y tuplas actuales se pueden ver modificados a medida que mejore mi programa.
+#Este avance tuvo como objetivo principal añadir manejo de cadenas de texto a mi codigo
+#Las funciones, listas, diccionarios y tuplas actuales se pueden ver modificados a medida que mejore mi programa.
+#Los siguientes avances seran manejo de archivos y bibliotecas lo que seguramente cambie varias cosas del codigo.
 #----------------------------------
