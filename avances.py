@@ -1,9 +1,12 @@
-#Avance 7 del programa que calcula las estadisticas de las partidas de Rocket league.
-# Este avance añadio manejo de cadenas de texto
-# Cree una nueva funcion para validar que el usuario use numeros del 0 al 9 y no letras, decimales o negativos usando entrada.isdigit()
-# Tambien utilice en el programa .strip() para quitar espacios y .upper() para que G y P cuenten incluso si el usuario las escribe como minusculas
-# Tambien use .count para contar las partidas ganadas/perdidas y usando el .join para juntar los resultados y el .split para quitar las perdidas y ver que racha de G es mas grande
+#Avance 8 del programa que calcula las estadisticas de las partidas de Rocket league.
+# Este avance añadio manejo de archivos
+# Manejo de archivos: guardo el nombre del archivo en la constante ARCHIVO = "historial.txt"
+# Cree la funcion guardar_partida(), que junta los datos de la partida en un texto separado por comas con ",".join()
+# Luego lo escribe como una linea nueva en el archivo con open(ARCHIVO, "a", encoding="utf-8"), usando "a" para agregar sin borrar lo que ya existia antes
+# Luego use with para que el archivo se cierre solo y "\n" para que cada partida quede en su propia linea separada y que no esten pegadas en el archivo
 #----------------------------------
+
+ARCHIVO = "historial.txt"
 
 #Esta nueva funcion es para validar si las estadisticas que pedimos no son negativas debido a que esto no existe en rocket
 def validar_numero(texto):
@@ -12,6 +15,13 @@ def validar_numero(texto):
         print("Debes ingresar un número entero positivo.")
         entrada = input(texto).strip()
     return int(entrada)
+
+#Esta funcion es para guardar una partida en el archivo, usa una linea por cada partida
+def guardar_partida(goles, asistencias, salvadas, tiros, resultado, rendimiento, mmr):
+    datos = [goles, asistencias, salvadas, tiros, resultado, rendimiento, mmr]
+    linea = ",".join(str(d) for d in datos)
+    with open(ARCHIVO, "a", encoding="utf-8") as archivo:
+        archivo.write(linea + "\n")
 
 #Esta funcion le pide al usuario el mmr inicial
 def pedir_mmr_inicial():
@@ -191,6 +201,8 @@ for i in range(1, cantidad_de_partidas+1):
     mmr = mmr_obtenido(desempeño, mmr, resultado)
     print(f"El puntaje obtenido durante la partida {i} fueron {rendimiento_partida} puntos, tuviste un {desempeño}")
 
+    guardar_partida(goles, asistencias, salvadas, tiros, resultado, rendimiento_partida, mmr)                    
+
     lista_goles.append(goles)
     lista_asistencias.append(asistencias)
     lista_salvadas.append(salvadas)
@@ -212,7 +224,7 @@ Analisis(lista_rendimiento, lista_resultado, lista_mmr)
 
 #Notas sobre avances futuros
 #----------------------------------
-#Este avance tuvo como objetivo principal añadir manejo de cadenas de texto a mi codigo
-#Las funciones, listas, diccionarios y tuplas actuales se pueden ver modificados a medida que mejore mi programa.
-#Los siguientes avances seran manejo de archivos y bibliotecas lo que seguramente cambie varias cosas del codigo.
+#Este avance tuvo como objetivo principal añadir manejo de archivos a mi codigo
+#Los cambios con este avance fueron pocos y solo añadi un poco de manejo de archivos para guardar mis resultados
+#Este avance deberia el ultimo exceptuando la entrega final, es posible que añada mas cosas para practicar para mi examen final pero el codigo ya deberia estar completo y funcional para lo que plantee.
 #----------------------------------
