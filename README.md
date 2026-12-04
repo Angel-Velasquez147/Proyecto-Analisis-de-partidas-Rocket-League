@@ -21,89 +21,100 @@ El objetivo del programa es que te pida tu MMR inicial y que a partir de esto te
 
 ## Entradas:
 
-1. Solicitar al usuario su MMR inicial.
+- Solicitar al usuario su MMR inicial(entero).
 
-2. Solicitar la cantidad de partidas que desea analizar.
+- Solicitar la cantidad de partidas que desea analizar(entero).
 
-3. Para cada partida, solicitar:
+- Datos de cada partida:
 
-   3.1. Resultado de la partida: victoria o derrota.
+   - Resultado de la partida: victoria o derrota(cadena).
 
-   3.2. Cantidad de goles.
+   - Cantidad de goles(entero).
 
-   3.3. Cantidad de asistencias.
+   - Cantidad de asistencias(entero).
 
-   3.4. Cantidad de salvadas.
+   - Cantidad de salvadas(entero).
 
-   3.5. Cantidad de tiros.
+   - Cantidad de tiros(entero).
 
 ## Proceso:
 
-4. Asignar el MMR inicial como MMR actual.
+1. Solicitar MMR inicial y ponerlo como MMR actual.
 
-5. Determinar el rango y división correspondientes al MMR actual.
+2. Solicitar la cantidad de partidas por analizar
 
-6. Repetir el siguiente proceso para cada partida:
+3. Dividir cada rango en cuatro divisiones de MMR
 
-   6.1. Mostrar el número de la partida que se está analizando.
+4. Repetir el siguiente proceso para cada partida:
 
-   6.2. Almacenar el resultado y las estadísticas obtenidas.
+   4.1. Mostrar el número de la partida que se está analizando.
 
-   6.3. Calcular un puntaje de rendimiento utilizando las estadísticas de la partida.
+   4.2. Solicitar goles, asistencias, salvadas y tiros y el resultado (G o P).
+   
+   4.3. Calcular el puntaje de rendimiento con las estadísticas de la partida.
 
-   6.4. Determinar cuánto MMR debe ganar o perder el jugador utilizando el resultado de la partida y su rendimiento.
+   4.4. Determinar el desempeño según el puntaje.
 
-   6.5. Actualizar el MMR actual.
+   4.5. Determinar cuánto MMR gana o pierde el jugador según el resultado y el desempeño, y actualizar el MMR actual.
 
-   6.6. Comparar el rendimiento de la partida con el de las partidas anteriores para determinar si es la mejor partida registrada.
+   4.6. Mostrar el puntaje de rendimiento y el desempeño de la partida.
 
-7. Una vez analizadas todas las partidas:
+   4.7. Guardar los datos de la partida en el archivo historial.txt.
 
-   7.1. Calcular el promedio de goles.
+   4.8. Almacenar las estadísticas, el resultado, el rendimiento y el MMR en listas.
 
-   7.2. Calcular el promedio de asistencias.
+5. Una vez analizadas todas las partidas:
 
-   7.3. Calcular el promedio de salvadas.
+   5.1. Calcular el promedio de goles.
 
-   7.4. Calcular el promedio de tiros.
+   5.2. Calcular el promedio de asistencias.
 
-   7.5. Calcular el rendimiento promedio.
+   5.3. Calcular el promedio de salvadas.
 
-   7.6. Determinar cuál fue la mejor partida según el rendimiento.
+   5.4. Calcular el promedio de tiros.
 
-   7.7. Determinar nuevamente el rango y división correspondientes al MMR final.
+   5.5. Calcular el rendimiento promedio.
+
+   5.6. Determinar la mejor y la peor partida según el rendimiento.
+
+   5.7. Determinar el rango y la división correspondientes al MMR final.
+
+   5.8. Contar las victorias y las derrotas.
+
+   5.9. Determinar el MMR máximo alcanzado.
+
+   5.10. Determinar la mejor racha de victorias consecutivas.
+
+   5.11. Mostrar los resultados y el análisis.
 
 ## Salidas:
 
-8. Mostrar por cada partida los puntos de rendimiento del usuario y su desempeño
+- Mostrar por cada partida los puntos de rendimiento del usuario (entero) y su desempeño(cadena).
 
-9. Mostrar el MMR inicial.
+- Mostrar el MMR inicial(entero).
 
-10. Mostrar cantidad de partidas analizadas.
+- Mostrar cantidad de partidas analizadas(entero).
 
-11. Mostrar el promedio de goles, asistencias, salvadas y tiros por partida.
+- Mostrar el promedio de goles, asistencias, salvadas y tiros por partida(float).
 
-12. Mostrar rendimiento promedio
+- Mostrar rendimiento promedio(float).
 
-13. Mostrar el MMR final.
+- Mostrar el MMR final(entero).
 
-14. Mostrar el rango final.
+- Mostrar el rango y division final(cadena).
 
-15. Mostrar la división final.
+- Mostrar mejor partida y su rendimiento(entero).
 
-16. Mostrar mejor partida y su rendimiento.
+- Mostrar peor partida y su rendimiento(entero).
 
-17. Mostrar peor partida y su rendimiento.
+- Mostrar cantidad de victorias y derrotas(entero).
 
-18. Mostrar cantidad de victorias y derrotas
+- Mostrar el MMR maximo(entero).
 
-19. Mostrar el MMR maximo.
+- Mostrar la mejor racha de partidas ganadas(entero).
 
-20. Mostrar la mejor racha de partidas ganadas.
 
     
-
-
 ## Avance 7 - Diccionarios y tuplas
 
 ### Por qué no usé listas anidadas
