@@ -75,17 +75,33 @@ El objetivo del programa es que te pida tu MMR inicial y que a partir de esto te
 
 ## Salidas:
 
-8. Mostrar el MMR inicial.
+8. Mostrar por cada partida los puntos de rendimiento del usuario y su desempeño
 
-9. Mostrar el MMR final.
+9. Mostrar el MMR inicial.
 
-10. Mostrar el rango final.
+10. Mostrar cantidad de partidas analizadas.
 
-11. Mostrar la división final.
+11. Mostrar el promedio de goles, asistencias, salvadas y tiros por partida.
 
-12. Mostrar el rendimiento promedio.
+12. Mostrar rendimiento promedio
 
-13. Mostrar la mejor partida y su rendimiento.
+13. Mostrar el MMR final.
+
+14. Mostrar el rango final.
+
+15. Mostrar la división final.
+
+16. Mostrar mejor partida y su rendimiento.
+
+17. Mostrar peor partida y su rendimiento.
+
+18. Mostrar cantidad de victorias y derrotas
+
+19. Mostrar el MMR maximo.
+
+20. Mostrar la mejor racha de partidas ganadas.
+
+    
 
 
 ## Avance 7 - Diccionarios y tuplas
@@ -95,6 +111,26 @@ El objetivo del programa es que te pida tu MMR inicial y que a partir de esto te
 No usé listas anidadas porque no eran necesarias para este avance. Mi programa funciona mejor con listas simples, ya que me permiten calcular promedios, máximos y demas funciones de forma directa y mantener el código más claro y fácil de leer.
 
 En su lugar, en este avance usé diccionarios y tuplas para organizar los rangos y dividir cada rango en 4 divisiones.
+
+
+## Cómo ejecutar el programa
+
+El programa está en el archivo avances.py. Solo necesita tener Python 3 instalado y no usar bibliotecas externas.
+
+1. Descarga o clona este repositorio.
+2. Abre una terminal en la carpeta del proyecto y ejecuta:
+
+```
+python avances.py
+```
+
+Al correrlo, el programa pedira en orden:
+
+1. El MMR inicial.
+2. La cantidad de partidas que se quieren analizar (minimo 1).
+3. Por cada partida: goles, asistencias, salvadas, tiros y el resultado (`G` si ganaste o `P` si perdiste).
+
+Las estadisticas deben ser numeros enteros positivos y el resultado solo puede ser `G` o `P`. Si se ingresa un dato invalido, el programa lo vuelve a pedir.
 
 
 
