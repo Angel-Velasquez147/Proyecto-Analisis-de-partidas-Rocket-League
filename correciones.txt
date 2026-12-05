@@ -1,1 +1,60 @@
+Sub-Competencia:
+	Correcciones en el Pseudocodigo (avance 1)
 
+Error original:
+	Segun la retroalimentacion, el pseudocodigo tenia estos problemas:
+	- No indicaba los tipos de dato de las entradas y salidas, y estaban
+	  enumeradas cuando no era necesario.
+	- Tenia la solicitud de datos al usuario dentro de las entradas, y es
+	  parte del proceso.
+	- El formato dificultaba leer el algoritmo.
+	- La solicitud de datos de la partida y su analisis podian hacerse
+	  dentro del mismo ciclo.
+
+Cambio realizado:
+	Correcciones pedidas:
+	- Agregue el tipo de dato de cada entrada y salida, y las deje como una
+	  lista sin numerar.
+	- Movi la solicitud de datos de las entradas al proceso.
+	- Deje en el mismo ciclo la solicitud de datos de cada partida y su
+	  calculo (puntaje de rendimiento, desempeño, cambio de MMR y
+	  guardado). Los promedios y el analisis comparativo (mejor y
+	  peor partida, victorias, MMR maximo y racha) se hacen despues del
+	  ciclo en el paso 5, porque necesitan los datos de todas las partidas.
+
+	Actualizaciones para que el pseudocodigo coincida con mi programa
+	final:
+	- Agregue la validacion de los datos en los pasos 1, 2 y 4.2.
+	- Agregue el paso 3, que divide cada rango en cuatro divisiones.
+	- Agregue como ver el desempeño de cada partida (4.4) y su
+	  salida junto con el puntaje (4.6).
+	- Agregue el analisis final (paso 5): mejor y peor partida (5.6),
+	  victorias y derrotas (5.8), MMR maximo (5.9) y mejor racha de
+	  victorias (5.10).
+	- Agregue las salidas de cantidad de partidas analizadas.
+	- Reemplace la comparacion de cada partida por un sistema donde se determina
+    la mejor y la peor partida al final (5.6).
+	- Junte el rango y la division en una sola salida.
+
+Partes del Pseudocodigo donde se ven las correcciones:
+	README.md, (secciones Entradas, Proceso y Salidas)
+
+============================ Problema 2 =====================================
+
+Sub-Competencia:
+	Usa la mejor forma para guardar los datos (matrices) (avance7)
+
+Error original:
+	El avance 7 era de matrices y no use ninguna, esto debido a que no aportaban
+  a mi codigo realmente. 
+Cambio realizado:
+	- No modifique el codigo y hable con el profesor para explicarle que mi 
+    programa no necesitaba las matrices y que en su lugar usaria 
+    diccionarios y tuplas para dividir rangos y divisiones.
+    El profesior me dijo que estaba bien.
+
+Lineas de codigo donde se ve la correccion:
+	avances.py, lineas 136 a 149 (calcular_divisiones, que usa tuplas),
+	203 a 225 (diccionario RANGOS con tuplas) y 227 (llamada a
+	calcular_divisiones). No huberion cambios en el codigo,
+  pero esto fue lo que realize en el avance 7 en lugar de matrices.
