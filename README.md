@@ -141,6 +141,10 @@ Al correrlo, el programa pedira en orden:
 2. La cantidad de partidas que se quieren analizar (minimo 1).
 3. Por cada partida: goles, asistencias, salvadas, tiros y el resultado (`G` si ganaste o `P` si perdiste).
 
+## Nota sobre los avances
+
+Los avances 2 y 3 los hice en archivos separados porque en ese momento aun no sabia que todo era en el mismo archivo. A partir del avance 4 todo esta en avances.py y se pueden ver los cambios que hice en el historial.
+
 Las estadisticas deben ser numeros enteros positivos y el resultado solo puede ser `G` o `P`. Si se ingresa un dato invalido, el programa lo vuelve a pedir.
 
 
